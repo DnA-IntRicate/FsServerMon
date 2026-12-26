@@ -9,7 +9,7 @@ if [ ! -f /etc/fsservermon.env ]; then
 fi
 cat > /etc/systemd/system/fsservermon.service <<UNIT
 [Unit]
-Description=Server Power agent
+Description=Server Monitor agent ~ By Adam
 After=network.target
 
 [Service]
