@@ -1,0 +1,2 @@
+# We ignore everything since the container is mounted locally - no copies are required.
+*
