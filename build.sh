@@ -28,7 +28,7 @@ rm -rf build && mkdir -p build/classes
 
 # Compile Java source (Java 8 is required by dalvik-exchange).
 javac -Xlint:-options --release 8 -cp "$JAR" -d build/classes app/src/com/adam/fsservermon/*.java
-"$DX" --dex --min-sdk-version=24 --output=build/classes.dex build/classes
+"$DX" --dex --min-sdk-version=21 --output=build/classes.dex build/classes
 
 # Embed manifest.
 aapt package -f -M app/AndroidManifest.xml -S app/res -I "$JAR" -F build/raw.apk
