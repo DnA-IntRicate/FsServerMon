@@ -3,15 +3,18 @@ package com.adam.fsservermon;
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.os.*;
+import android.os.Bundle;
+import android.os.Handler;
 import android.text.InputType;
-import android.view.*;
-import android.widget.*;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.logging.Handler;
-
-import javax.swing.text.View;
 
 
 /** One screen: status, settings and shutdown. Talks to agent.py over HTTP. */
