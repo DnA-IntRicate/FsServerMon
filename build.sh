@@ -10,12 +10,12 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 if [ -z "${DOCKER:-}" ]; then
     # Container state is persisted in `.container`, with the home dir set to `.container/home`.
     mkdir -p .container/home
-    docker build -t fsservermon-build:latest
+    docker build -t fsservermon-build:latest .
     docker run --rm -it \
         --user "$(id -u):$(id -g)" \
         -v "$PWD":/FsServerMon \
         -e HOME=/FsServerMon/.container/home \
-        fsservermon-build-Build:latest
+        fsservermon-build:latest
 fi
 
 # ------------------------ APK Compilation ------------------------
@@ -32,13 +32,15 @@ javac -Xlint:-options --release 8 -cp "$JAR" -d build/classes app/src/com/adam/f
 
 # Embed manifest.
 aapt package -f -M app/AndroidManifest.xml -S app/res -I "$JAR" -F build/raw.apk
-(cd build && aapt add raw.apk classes.dex >/dev/null)
+(cd build && aapt add raw.apk classes.dex)
 
 # Package alignment.
 zipalign -f 4 build/raw.apk build/aligned.apk
 
 # Package signing.
-[ -f build/debug.keystore ] || keytool -genkeypair -keystore build/debug.keystore -storepass android \
+KS=.container/debug.keystore
+mkdir -p .container
+[ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -storepass android \
     -keypass android -alias key -keyalg RSA -validity 10000 -dname CN=FsServerMon
-apksigner sign --ks build/debug.keystore --ks-pass pass:android --out build/FsServerMon.apk build/aligned.apk
+apksigner sign --ks "$KS" --ks-pass pass:android --out build/FsServerMon.apk build/aligned.apk
 apksigner verify build/FsServerMon.apk && echo "Built build/FsServerMon.apk"
