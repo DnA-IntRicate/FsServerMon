@@ -11,7 +11,7 @@ if [ -z "${DOCKER:-}" ]; then
     # Container state is persisted in `.container`, with the home dir set to `.container/home`.
     mkdir -p .container/home
     docker build -t fsservermon-build:latest .
-    docker run --rm \
+    docker run --rm -it \
         --user "$(id -u):$(id -g)" \
         -v "$PWD":/FsServerMon \
         -e HOME=/FsServerMon/.container/home \
@@ -49,7 +49,7 @@ mkdir -p .container
 apksigner sign --ks "$KS" --ks-pass pass:android --out build/FsServerMon.apk build/aligned.apk
 apksigner verify build/FsServerMon.apk && echo "Built build/FsServerMon.apk"
 
-# ---------------- Remotely Install APK(optional) -----------------
+# ---------------- Remotely Install APK (optional) ----------------
 
 # Attempts to install the APK over ADB if the IP of the remote was passed to this script.
 [ -n "${1:-}" ] || exit 0
