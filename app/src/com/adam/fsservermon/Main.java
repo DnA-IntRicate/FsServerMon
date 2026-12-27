@@ -14,7 +14,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import java.net.HttpURLConnection;
-import java.net.URL;
+import java.net.URI;
 
 
 /** One screen: status, settings and shutdown. Talks to agent.py over HTTP. */
@@ -115,8 +115,8 @@ public class Main extends Activity
                 int code = -1; // Stays -1 if unreachable
                 try
                 {
-                    // TODO(Adam): URL is deprecated, use URI.toURL().
-                    HttpURLConnection c = (HttpURLConnection)new URL("http://" + h + ":" + p + path).openConnection();
+                    URI uri = new URI("http", null, h, Integer.parseInt(p), path, null, null);
+                    HttpURLConnection c = (HttpURLConnection)uri.toURL().openConnection();
                     c.setRequestMethod(method);
                     c.setConnectTimeout(3000);
                     c.setReadTimeout(3000);
