@@ -1,5 +1,7 @@
 #!/bin/sh
-# Installs the FsServerMon agent as a systemd service. Run: sudo sh install.sh
+#
+# Installs the FsServerMon agent as a systemd service.
+# Run: sudo sh install.sh
 set -eu
 
 cd "$(dirname "$0")"

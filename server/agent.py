@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
-"""LAN agent: GET /status and POST /shutdown, both requiring the X-Token header."""
+"""
+LAN agent: GET /status and POST /shutdown, both requiring the X-Token header.
 
-import hmac, os, subprocess, time
+Version: 1.1
+"""
+
+import hmac
+import os
+import subprocess
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOKEN = os.environ["TOKEN"]
