@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs the FsServerMon agent as a systemd service. Run: sudo sh install.sh
-
 set -eu
+
 cd "$(dirname "$0")"
 install -m 755 agent.py /usr/local/bin/fsservermon-agent
 if [ ! -f /etc/fsservermon.env ]; then

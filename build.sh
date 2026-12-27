@@ -16,6 +16,10 @@ if [ -z "${DOCKER:-}" ]; then
         -v "$PWD":/FsServerMon \
         -e HOME=/FsServerMon/.container/home \
         fsservermon-build:latest
+
+    # This script is the container's entry point, must exit here to
+    # prevent the script from being run twice.
+    exit 0
 fi
 
 # ------------------------ APK Compilation ------------------------
