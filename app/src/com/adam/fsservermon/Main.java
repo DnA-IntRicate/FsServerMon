@@ -49,7 +49,7 @@ public class Main extends Activity
         port = field(root, "Port", "port", "8765");
         token = field(root, "Token (printed by install.sh)", "token", "");
 
-        button(root, "Save settings", new View.OnClickListener()
+        final Button btnSaveSettings = button(root, "SAVE SETTINGS", new View.OnClickListener()
         {
             public void onClick(View v)
             {
@@ -64,7 +64,7 @@ public class Main extends Activity
                 poll.run();
             }
         });
-        button(root, "SHUT DOWN SERVER", new View.OnClickListener()
+        final Button btnShutdown = button(root, "SHUT DOWN SERVER", new View.OnClickListener()
         {
             public void onClick(View v)
             {
@@ -78,6 +78,13 @@ public class Main extends Activity
         ScrollView scroll = new ScrollView(this);
         scroll.addView(root);
         setContentView(scroll);
+
+        // Default-focus on the save-settings button.
+        btnSaveSettings.requestFocus();
+
+        // NOTE(Adam): We could default-focus on this button, but this will lead to
+        // loads of accidental server shutdowns that may arise from double-presses, etc...
+        // btnShutdown.requestFocus();
     }
 
     @Override
@@ -183,11 +190,13 @@ public class Main extends Activity
         return e;
     }
 
-    private void button(LinearLayout root, final String label, View.OnClickListener l)
+    private Button button(LinearLayout root, final String label, View.OnClickListener l)
     {
         Button b = new Button(this);
         b.setText(label);
         b.setOnClickListener(l);
         root.addView(b, -1, -2);
+
+        return b;
     }
 }
