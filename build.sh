@@ -11,11 +11,11 @@ if [ -z "${DOCKER:-}" ]; then
     # Container state is persisted in `.container`, with the home dir set to `.container/home`.
     mkdir -p .container/home
     docker build -t fsservermon-build:latest .
-    docker run --rm -it \
+    docker run --rm \
         --user "$(id -u):$(id -g)" \
         -v "$PWD":/FsServerMon \
         -e HOME=/FsServerMon/.container/home \
-        fsservermon-build:latest
+        fsservermon-build:latest "$@"
 
     # This script is the container's entry point, must exit here to
     # prevent the script from being run twice.
@@ -48,3 +48,37 @@ mkdir -p .container
     -keypass android -alias key -keyalg RSA -validity 10000 -dname CN=FsServerMon
 apksigner sign --ks "$KS" --ks-pass pass:android --out build/FsServerMon.apk build/aligned.apk
 apksigner verify build/FsServerMon.apk && echo "Built build/FsServerMon.apk"
+
+# ---------------- Remotely Install APK(optional) -----------------
+
+# Attempts to install the APK over ADB if the IP of the remote was passed to this script.
+[ -n "${1:-}" ] || exit 0
+
+TARGET="$1:5555"
+APK=build/FsServerMon.apk
+
+adb connect "$TARGET"
+if ! adb -s "$TARGET" get-state; then
+    read -r -p "Accept the debugging prompt on the TV, then press Enter: "
+    adb disconnect "$TARGET"
+    adb connect "$TARGET"
+
+    # Exits here if still not connected.
+    adb -s "$TARGET" get-state
+fi
+
+# -r installs fresh, or updates in place and keeps the saved settings.
+if ! out=$(adb -s "$TARGET" install -r "$APK" 2>&1); then
+    echo "$out"
+    case "$out" in
+        *INSTALL_FAILED_UPDATE_INCOMPATIBLE* | *INCONSISTENT_CERTIFICATES*)
+            read -r -p "Signing key differs. Uninstall (erases settings) and reinstall? [y/N] " answer
+            [ "$answer" = y ] || exit 1
+            adb -s "$TARGET" uninstall com.adam.fsservermon
+            adb -s "$TARGET" install "$APK"
+            ;;
+        *) exit 1 ;;
+    esac
+else
+    echo "$out"
+fi

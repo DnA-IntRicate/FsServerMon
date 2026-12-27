@@ -8,7 +8,7 @@ if not exist .container\home mkdir .container\home
 :: Spinup the Docker container.
 docker build -t fsservermon-build:latest .
 if errorlevel 1 exit /b %errorlevel%
-docker run --rm -it ^
+docker run --rm ^
   -v "%cd%":/FsServerMon ^
   -e HOME=/FsServerMon/.container/home ^
-  fsservermon-build:latest
+  fsservermon-build:latest %*
